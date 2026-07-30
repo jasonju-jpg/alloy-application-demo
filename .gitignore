@@ -1,0 +1,19 @@
+# Environment variables and secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local tooling
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/

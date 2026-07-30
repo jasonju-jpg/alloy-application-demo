@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Application Received | Northstar</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}"
+    >
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Northstar homepage">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span>Northstar</span>
+        </a>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro-panel">
+            <p class="eyebrow">Application received</p>
+
+            <h1>Thanks, {{ applicant.first_name }}.</h1>
+
+            <p class="intro-copy">
+                Your form was submitted successfully from
+                {{ applicant.city }}.
+            </p>
+
+            <a class="primary-button" href="/">
+                Submit another application
+            </a>
+        </section>
+    </main>
+</body>
+</html>
