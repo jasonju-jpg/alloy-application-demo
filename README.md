@@ -89,9 +89,9 @@ python -m unittest discover -s tests -v
 ```
 
 The optional `check_parameters.py` utility queries the workflow's `/parameters`
-endpoint and writes the response to `parameters.json`. Treat the result as a
-workflow-schema snapshot, review it before committing, and never include
-credentials or real applicant data.
+endpoint and writes the response to the ignored `parameters.json` file. Treat
+the result as a local workflow-schema snapshot; never include credentials or
+real applicant data.
 
 ## Sandbox personas
 
