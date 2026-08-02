@@ -10,10 +10,10 @@
 
     <meta
         name="description"
-        content="Apply for a Nickle & Dime checking account."
+        content="Apply for a Nickel & Dime checking account."
     >
 
-    <title>Open an Account | Nickle & Dime</title>
+    <title>Open an Account | Nickel &amp; Dime</title>
 
     <link
         rel="stylesheet"
@@ -27,10 +27,14 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to application</a>
+
     <header class="site-header">
-        <a class="brand" href="/" aria-label="Nickle & Dime homepage">
-            <span class="brand-mark" aria-hidden="true">N</span>
-            <span>Nickle & Dime</span>
+        <a class="brand" href="/" aria-label="Nickel & Dime homepage">
+            <span class="brand-mark" aria-hidden="true">
+                <span>N</span><span class="brand-ampersand">&amp;</span><span>D</span>
+            </span>
+            <span>Nickel &amp; Dime</span>
         </a>
 
         <span class="secure-label">
@@ -38,7 +42,7 @@
         </span>
     </header>
 
-    <main class="page-shell">
+    <main id="main-content" class="page-shell">
         <section class="intro-panel">
             <p class="eyebrow">Open an account</p>
 
@@ -95,6 +99,7 @@
                                 type="text"
                                 autocomplete="given-name"
                                 maxlength="100"
+                                aria-describedby="first-name-error"
                                 required
                             >
 
@@ -115,6 +120,7 @@
                                 type="text"
                                 autocomplete="family-name"
                                 maxlength="100"
+                                aria-describedby="last-name-error"
                                 required
                             >
 
@@ -141,6 +147,7 @@
                                 type="text"
                                 autocomplete="address-line1"
                                 maxlength="150"
+                                aria-describedby="address-line-1-error"
                                 required
                             >
 
@@ -179,6 +186,7 @@
                                 type="text"
                                 autocomplete="address-level2"
                                 maxlength="100"
+                                aria-describedby="city-error"
                                 required
                             >
 
@@ -200,6 +208,7 @@
                                 maxlength="2"
                                 pattern="[A-Za-z]{2}"
                                 placeholder="NY"
+                                aria-describedby="state-error"
                                 required
                             >
 
@@ -223,6 +232,7 @@
                                 maxlength="10"
                                 pattern="[0-9]{5}(-[0-9]{4})?"
                                 placeholder="11222"
+                                aria-describedby="postal-code-error"
                                 required
                             >
 
@@ -270,6 +280,7 @@
                                 name="date_of_birth"
                                 type="date"
                                 autocomplete="bday"
+                                aria-describedby="date-of-birth-error"
                                 required
                             >
 
@@ -294,8 +305,13 @@
                                 maxlength="9"
                                 pattern="[0-9]{9}"
                                 placeholder="9 digits"
+                                aria-describedby="ssn-hint ssn-error"
                                 required
                             >
+
+                            <p class="field-hint" id="ssn-hint">
+                                Enter 9 digits without dashes.
+                            </p>
 
                             <span
                                 class="field-error"
@@ -304,7 +320,7 @@
                         </div>
                     </div>
 
-                    <div class="field-grid">
+                    <div class="field-grid two-column">
                         <div class="form-field">
                             <label for="email">
                                 Email address *
@@ -317,12 +333,40 @@
                                 autocomplete="email"
                                 maxlength="254"
                                 placeholder="you@example.com"
+                                aria-describedby="email-error"
                                 required
                             >
 
                             <span
                                 class="field-error"
                                 id="email-error"
+                            ></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phone-number">
+                                Phone number *
+                            </label>
+
+                            <input
+                                id="phone-number"
+                                name="phone_number"
+                                type="tel"
+                                autocomplete="tel"
+                                inputmode="tel"
+                                maxlength="14"
+                                placeholder="2125550123"
+                                aria-describedby="phone-number-hint phone-number-error"
+                                required
+                            >
+
+                            <p class="field-hint" id="phone-number-hint">
+                                Enter a 10-digit US phone number.
+                            </p>
+
+                            <span
+                                class="field-error"
+                                id="phone-number-error"
                             ></span>
                         </div>
                     </div>
@@ -349,9 +393,11 @@
 
                     <span
                         class="button-loading"
-                        aria-hidden="true"
+                        role="status"
+                        aria-live="polite"
                     >
-                        Submitting…
+                        <span class="spinner" aria-hidden="true"></span>
+                        Submitting securely…
                     </span>
                 </button>
 
@@ -366,7 +412,7 @@
 
     <footer>
         <p>
-            Nickle & Dime is a fictional financial institution created
+            Nickel &amp; Dime is a fictional financial institution created
             for an API integration demonstration.
         </p>
     </footer>

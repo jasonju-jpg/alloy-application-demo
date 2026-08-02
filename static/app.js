@@ -34,6 +34,10 @@ const fields = {
     email: {
         message: "Enter a valid email address.",
         validate: (value, input) => input.validity.valid
+    },
+    "phone-number": {
+        message: "Enter a valid 10-digit US phone number.",
+        validate: (value) => /^\d{10}$/.test(value)
     }
 };
 
@@ -108,10 +112,18 @@ function normalizeField(input) {
     if (input.id === "ssn") {
         input.value = input.value.replace(/\D/g, "").slice(0, 9);
     }
+
+    if (input.id === "phone-number") {
+        input.value = input.value.replace(/\D/g, "").slice(0, 10);
+    }
 }
 
 Object.keys(fields).forEach((fieldId) => {
     const input = document.querySelector(`#${fieldId}`);
+
+    if (!input) {
+        return;
+    }
 
     input.addEventListener("input", () => {
         normalizeField(input);
@@ -153,6 +165,13 @@ form.addEventListener("submit", (event) => {
     }
 
     formSummary.hidden = true;
+    form.setAttribute("aria-busy", "true");
     submitButton.disabled = true;
     submitButton.classList.add("is-loading");
+});
+
+window.addEventListener("pageshow", () => {
+    form.removeAttribute("aria-busy");
+    submitButton.disabled = false;
+    submitButton.classList.remove("is-loading");
 });

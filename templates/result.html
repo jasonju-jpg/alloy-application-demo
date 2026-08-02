@@ -8,7 +8,9 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Application Received | Northstar</title>
+    <meta name="description" content="Nickel & Dime application status.">
+
+    <title>{{ title }} | Nickel &amp; Dime</title>
 
     <link
         rel="stylesheet"
@@ -17,28 +19,82 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to application status</a>
+
     <header class="site-header">
-        <a class="brand" href="/" aria-label="Northstar homepage">
-            <span class="brand-mark" aria-hidden="true">N</span>
-            <span>Northstar</span>
+        <a class="brand" href="/" aria-label="Nickel & Dime homepage">
+            <span class="brand-mark" aria-hidden="true">
+                <span>N</span><span class="brand-ampersand">&amp;</span><span>D</span>
+            </span>
+            <span>Nickel &amp; Dime</span>
         </a>
+
+        <span class="secure-label">
+            Secure application
+        </span>
     </header>
 
-    <main class="page-shell">
-        <section class="intro-panel">
-            <p class="eyebrow">Application received</p>
+    <main id="main-content" class="result-shell">
+        <section
+            class="result-card result-{{ page_type }}"
+            aria-labelledby="result-title"
+            tabindex="-1"
+        >
+            <div class="result-icon" aria-hidden="true">
+                {% if page_type == "approved" %}
+                    ✓
+                {% elif page_type == "review" %}
+                    …
+                {% elif page_type == "denied" %}
+                    ×
+                {% else %}
+                    !
+                {% endif %}
+            </div>
 
-            <h1>Thanks, {{ applicant.first_name }}.</h1>
+            <p class="eyebrow">Application status</p>
 
-            <p class="intro-copy">
-                Your form was submitted successfully from
-                {{ applicant.city }}.
+            <h1 id="result-title">{{ title }}</h1>
+
+            <p class="result-message">
+                {{ message }}
             </p>
 
-            <a class="primary-button" href="/">
-                Submit another application
+            {% if details %}
+                <div class="result-details" role="alert">
+                    <strong>What needs attention</strong>
+
+                    <ul>
+                        {% for detail in details %}
+                            <li>
+                                {% if detail is mapping %}
+                                    {{ detail.get("key", detail) }}
+                                {% else %}
+                                    {{ detail }}
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            {% if reference %}
+                <p class="reference">
+                    Application reference: {{ reference }}
+                </p>
+            {% endif %}
+
+            <a class="primary-button result-button" href="/">
+                Return to application
             </a>
         </section>
     </main>
+
+    <footer>
+        <p>
+            Nickel &amp; Dime is a fictional financial institution created
+            for an API integration demonstration.
+        </p>
+    </footer>
 </body>
 </html>

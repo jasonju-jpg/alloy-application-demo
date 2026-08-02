@@ -1,6 +1,9 @@
 # Environment variables and secrets
 .env
 
+# Generated Alloy workflow schema snapshot
+parameters.json
+
 # Python
 .venv/
 __pycache__/
