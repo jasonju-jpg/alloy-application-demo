@@ -12,6 +12,8 @@ This project is intentionally small: Flask, Jinja, vanilla JavaScript, and CSS.
 It emphasizes API integration, customer-facing error handling, accessibility,
 and clear technical communication.
 
+**Live demo:** [nickel-and-dime-alloy-demo.onrender.com](https://nickel-and-dime-alloy-demo.onrender.com/)
+
 ## Architecture
 
 ```text
