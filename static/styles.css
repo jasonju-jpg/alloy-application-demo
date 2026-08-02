@@ -248,8 +248,12 @@ legend {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.address-grid {
+    grid-template-columns: 1.35fr 0.85fr;
+}
+
 .location-grid {
-    grid-template-columns: 1.5fr 0.65fr 0.85fr;
+    grid-template-columns: 1.25fr 0.5fr 0.7fr 1.05fr;
 }
 
 .form-field {
@@ -306,6 +310,12 @@ legend {
 
 .field-hint {
     color: var(--text-secondary);
+}
+
+.section-hint {
+    margin: 8px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
 }
 
 .field-error {
@@ -404,6 +414,68 @@ footer {
     text-align: center;
 }
 
+@media (min-width: 1040px) {
+    .page-shell {
+        grid-template-columns: minmax(270px, 0.68fr) minmax(680px, 1.45fr);
+        gap: 48px;
+        width: min(1220px, calc(100% - 40px));
+        margin-top: 28px;
+    }
+
+    .intro-panel {
+        padding-top: 32px;
+    }
+
+    .intro-panel h1 {
+        font-size: clamp(2.6rem, 4.5vw, 4.25rem);
+    }
+
+    .form-card {
+        padding: 34px 38px;
+    }
+
+    .form-heading {
+        margin-bottom: 26px;
+    }
+
+    fieldset + fieldset {
+        margin-top: 24px;
+        padding-top: 24px;
+    }
+
+    legend {
+        margin-bottom: 14px;
+    }
+
+    .field-grid {
+        gap: 14px;
+    }
+
+    .field-grid + .field-grid {
+        margin-top: 14px;
+    }
+
+    .form-field label {
+        margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field select {
+        min-height: 46px;
+        padding: 10px 13px;
+    }
+
+    .field-error:empty {
+        min-height: 0;
+        margin-top: 0;
+    }
+
+    .primary-button {
+        min-height: 50px;
+        margin-top: 22px;
+    }
+}
+
 @media (max-width: 900px) {
     .page-shell {
         grid-template-columns: 1fr;
@@ -443,6 +515,7 @@ footer {
     }
 
     .two-column,
+    .address-grid,
     .location-grid {
         grid-template-columns: 1fr;
     }
