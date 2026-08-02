@@ -14,6 +14,10 @@ and clear technical communication.
 
 **Live demo:** [nickel-and-dime-alloy-demo.onrender.com](https://nickel-and-dime-alloy-demo.onrender.com/)
 
+**Repository status:** Complete and deployed. The application has been verified
+against the configured Alloy Sandbox workflow using the Approved, Manual Review,
+and Denied assignment personas.
+
 ## Architecture
 
 ```text
@@ -101,18 +105,27 @@ The configured Sandbox workflow was verified with these assignment personas:
 
 Use fictional data only when demonstrating the Sandbox application.
 
-## Deploying to Render
+## Production deployment
 
-The repository is prepared for deployment but has not been deployed.
+The application is deployed as a Render Python Web Service. Render automatically
+deploys new commits from the GitHub `main` branch.
 
-1. Push the repository to a private or appropriately scoped Git provider.
-2. In Render, create a **Web Service** using the **Python 3** runtime.
-3. Set the build command to `pip install -r requirements.txt`.
-4. Set the start command to `gunicorn app:app` (also recorded in `Procfile`).
-5. Add `ALLOY_WORKFLOW_TOKEN` and `ALLOY_WORKFLOW_SECRET` in Render's
-   **Environment** settings. Do not upload or commit the local `.env` file.
-6. Optionally configure `/health` as the health-check path.
-7. Deploy and verify the health route before testing the three Sandbox outcomes.
+| Setting | Production value |
+|---|---|
+| Runtime | Python 3.14 |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `gunicorn app:app` |
+| Health-check path | `/health` |
+| Credentials | Render environment variables |
+
+Production verification included the homepage, static assets, health check,
+server-validation error page, and all three Sandbox outcomes. The deployment
+does not contain a database or persistent applicant-data store.
+
+To reproduce the deployment, create a Render **Web Service** from this
+repository, use the commands above, and add `ALLOY_WORKFLOW_TOKEN` and
+`ALLOY_WORKFLOW_SECRET` in Render's **Environment** settings. Do not upload or
+commit a local `.env` file.
 
 Do not set `FLASK_DEBUG` in Render. `ALLOY_EVALUATIONS_URL` should also remain
 unset unless the service intentionally needs a different Alloy environment.
