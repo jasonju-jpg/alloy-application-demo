@@ -22,16 +22,12 @@ and Denied assignment personas.
 
 ```text
 Applicant
-  ↓
-Jinja-rendered HTML form
-  ↓
-Client-side validation
-  ↓
-Flask server-side validation and field mapping
-  ↓
-Alloy Sandbox /v1/evaluations/ (Basic Authentication)
-  ↓
-Applicant-friendly outcome page
+→ HTML form
+→ Browser validation
+→ Flask validation
+→ Alloy field mapping
+→ Alloy Sandbox evaluation
+→ Applicant-friendly result
 ```
 
 The `/health` route provides a lightweight hosting health check. No applicant
